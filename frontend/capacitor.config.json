@@ -1,0 +1,11 @@
+{
+  "appId": "com.cropshield.app",
+  "appName": "CropShield",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

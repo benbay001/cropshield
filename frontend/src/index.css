@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --teal-900: #004d40;
+  --teal-700: #00695c;
+  --teal-600: #00897b;
+  --teal-500: #009688;
+  --teal-400: #26a69a;
+  --teal-300: #4db6ac;
+  --teal-200: #80cbc4;
+  --teal-100: #b2dfdb;
+  --teal-50: #e0f2f1;
+  --yellow-400: #ffd54f;
+  --yellow-600: #ffb300;
+  --yellow-700: #ffa000;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --success: #22c55e;
+  --success-light: #dcfce7;
+  --font: 'Poppins', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--gray-50);
+  color: var(--teal-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+}
+
+a {
+  color: var(--teal-600);
+  text-decoration: none;
+}
+
+input, select, textarea {
+  font-family: var(--font);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--teal-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal-400);
+}
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }
+select option { background: #fff; color: #004d40; }
+
+/* ─── RESPONSIVE ─── */
+
+/* Desktop : sidebar toujours visible */
+@media (min-width: 769px) {
+  .sidebar {
+    left: 0 !important;
+  }
+
+  .hamburger-btn {
+    display: none !important;
+  }
+
+  .sidebar-close-btn {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 260px;
+    padding: 24px 32px 40px;
+  }
+}
+
+/* Mobile : sidebar cache par defaut, ouvre avec classe sidebar-open */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -260px !important;
+  }
+
+  .sidebar.sidebar-open {
+    left: 0 !important;
+  }
+
+  .hamburger-btn {
+    display: flex !important;
+  }
+
+  .sidebar-close-btn {
+    display: flex !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 16px 14px 32px !important;
+  }
+
+  .header-badge {
+    display: none;
+  }
+
+  .header-username {
+    display: none;
+  }
+
+  header h1 {
+    font-size: 16px;
+  }
+}

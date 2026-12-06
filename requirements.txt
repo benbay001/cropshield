@@ -1,0 +1,34 @@
+# Web API
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# Configuration & HTTP
+python-dotenv
+httpx
+
+# Database
+psycopg2-binary
+werkzeug
+
+# LLM clients
+groq
+
+# LangChain / LangGraph
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-chroma
+langchain-groq
+langgraph
+langgraph-checkpoint
+
+# Vector store & documents
+chromadb
+pypdf
+
+# Reports & UI
+fpdf2
+streamlit

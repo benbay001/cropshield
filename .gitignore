@@ -1,0 +1,69 @@
+# ── Secrets & environment ────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+certs/
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+google-services.json
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ── Runtime data & generated artifacts ───────────────────────────────
+data/
+*.sqlite3
+*.db
+uploads/
+generated_reports/
+
+# ── Logs ─────────────────────────────────────────────────────────────
+*.log
+logs/
+build_log.txt
+
+# ── Frontend / Node ──────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+.vite/
+*.local
+
+# ── Android / Capacitor build output ─────────────────────────────────
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/capacitor-cordova-android-plugins/
+*.apk
+*.aab
+
+# ── Deployment bundles ───────────────────────────────────────────────
+serve_apk/
+entware_pkgs/
+
+# ── IDE / OS ─────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.sw?
+.DS_Store
+Thumbs.db
+desktop.ini
