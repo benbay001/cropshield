@@ -162,6 +162,25 @@ npx cap open android
 | `CHROMA_DIR` | Dossier de persistance Chroma | `data/chroma` |
 | `ADMIN_PDFS_DIR` | Dossier des PDF de référence | `data/pdfs_admin` |
 
+### Activer Grok (xAI)
+
+Le pipeline utilise Groq par défaut. Pour exécuter les agents de texte sur
+Grok, installe le client compatible OpenAI et configure le `.env` :
+
+```bash
+pip install langchain-openai
+```
+
+```env
+LLM_PROVIDER=xai
+XAI_API_KEY=ta_cle_xai
+XAI_MODEL=grok-4.7
+```
+
+L'API xAI est compatible OpenAI (`https://api.x.ai/v1`). L'agent vision
+utilise encore un modèle Groq. Le fournisseur est sélectionné dans
+`src/llm.py`, sans modifier les agents.
+
 ## API (aperçu)
 
 | Méthode | Route | Description |
