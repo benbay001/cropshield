@@ -23,11 +23,8 @@ from langchain_core.retrievers import BaseRetriever
 # Import du chemin CHROMA_DIR défini dans config.py.
 # C'est le dossier où la base Chroma est persistée (data/chroma).
 from .config import CHROMA_DIR
-# Import du modèle Groq pour le chat (LangChain + Groq).
-from langchain_groq import ChatGroq  # [web:301][web:346]
-
-# On récupère CHROMA_DIR et la clé GROQ_API_KEY depuis config.py
-from .config import CHROMA_DIR, GROQ_API_KEY  # (assure-toi que GROQ_API_KEY est bien défini dans config.py)
+# Fabrique de LLM multi-fournisseur (Groq par défaut, Grok/xAI en option).
+from .llm import build_llm
 
 
 
@@ -78,25 +75,14 @@ def get_retriever(k: int = 4) -> BaseRetriever:
     return retriever
 
 
-def get_llm() -> ChatGroq:
+def get_llm():
     """
-    Crée et renvoie un modèle de chat Groq via LangChain.
+    Crée et renvoie un modèle de chat via LangChain.
 
-    La clé GROQ_API_KEY doit être définie dans config.py (via les variables d'environnement).
+    Le fournisseur est choisi via LLM_PROVIDER ("groq" par défaut, ou "xai"
+    pour Grok). Voir src/llm.py.
     """
-    if GROQ_API_KEY is None:
-        raise ValueError("GROQ_API_KEY n'est pas définie. Vérifie ton fichier .env ou config.py.")
-
-    # Choix du modèle Groq.
-    # Évite les modèles dépréciés (comme llama-3.3-70b-versatile annoncé en fin de vie en 2026).
-    # Ici on peut utiliser un modèle Llama-3 ou GPT-OSS encore supporté. [web:351][web:354][web:356]
-    llm = ChatGroq(
-        groq_api_key=GROQ_API_KEY,
-        model="llama-3.1-8b-instant",  # à ajuster selon les modèles disponibles dans ton compte Groq [web:351][web:354]
-        temperature=0.2,               # réponses plus stables pour un usage agronomique
-    )
-
-    return llm
+    return build_llm(temperature=0.2)
 
 def ask_admin(question: str, language: str = "fr") -> str:
     """

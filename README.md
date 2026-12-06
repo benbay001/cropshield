@@ -19,6 +19,8 @@ vers un expert humain lorsque la confiance est insuffisante.
 - **Météo agricole** 7 jours, alertes et conseils par culture (Open-Meteo).
 - **Rôles** : utilisateur, chef d'antenne, administrateur (gestion des utilisateurs,
   statistiques, ingestion documentaire).
+- **Fournisseur LLM configurable** : Groq par défaut, Grok (xAI) en option via
+  `LLM_PROVIDER=xai` (API compatible OpenAI).
 - **Web + Android** (React + Capacitor).
 
 ## Architecture
@@ -154,6 +156,9 @@ npx cap open android
 | Variable | Description | Défaut |
 |----------|-------------|--------|
 | `GROQ_API_KEY` | Clé API Groq (LLM + Whisper) | — |
+| `LLM_PROVIDER` | Fournisseur LLM : `groq` ou `xai` | `groq` |
+| `XAI_API_KEY` | Clé API xAI (si `LLM_PROVIDER=xai`) | — |
+| `XAI_MODEL` | Modèle Grok utilisé | `grok-4.7` |
 | `CHROMA_DIR` | Dossier de persistance Chroma | `data/chroma` |
 | `ADMIN_PDFS_DIR` | Dossier des PDF de référence | `data/pdfs_admin` |
 
@@ -178,6 +183,7 @@ npx cap open android
 - La couverture du corpus RAG dépend des PDF fournis (actuellement tomate).
 - La mémoire conversationnelle est en RAM et n'est pas persistante entre redémarrages.
 - L'escalade humaine produit un message mais n'a pas encore de file de tickets.
+- Avec `LLM_PROVIDER=xai`, l'agent vision continue d'utiliser un modèle Groq.
 
 ## Feuille de route
 
@@ -187,7 +193,7 @@ npx cap open android
 - Mode hors-ligne et synchronisation.
 - Escalade agronome actionnable et notifications.
 - Marketplace et canaux WhatsApp/SMS.
-- Prise en charge multi-fournisseurs LLM (Groq + Grok/xAI).
+- Abstraction complète du fournisseur LLM (y compris l'agent vision).
 
 ## Licence
 

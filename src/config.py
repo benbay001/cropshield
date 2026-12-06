@@ -35,6 +35,15 @@ CHROMA_DIR = Path(os.getenv("CHROMA_DIR", DATA_DIR / "chroma"))
 # Clé API Groq (pour le LLM, qu'on utilisera dans les étapes suivantes)
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
+# Fournisseur LLM : "groq" (défaut) ou "xai" (Grok / xAI).
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
+
+# Clé API xAI (utilisée uniquement si LLM_PROVIDER=xai).
+XAI_API_KEY = os.getenv("XAI_API_KEY")
+
+# Modèle xAI par défaut (API compatible OpenAI : https://api.x.ai/v1).
+XAI_MODEL = os.getenv("XAI_MODEL", "grok-4.7")
+
 # NOTE : plus tard, on pourra ajouter ici :
 # - les paramètres de connexion PostgreSQL
 # - d'autres variables globales (nom de collection Chroma, etc.)

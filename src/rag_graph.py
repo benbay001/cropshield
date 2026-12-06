@@ -75,6 +75,7 @@ import io
 
 # Configuration locale
 from .config import GROQ_API_KEY, DATA_DIR
+from .llm import build_llm
 from .rag_store import get_retriever
 from .db import save_consultation
 
@@ -264,30 +265,21 @@ class AgentState(TypedDict):
 # FONCTIONS UTILITAIRES
 # =============================================================================
 
-def get_llm(temperature: float = 0.2, model: str = "llama-3.1-8b-instant") -> ChatGroq:
+def get_llm(temperature: float = 0.2, model: str = None):
     """
-    Crée et retourne une instance du LLM Groq.
-    
+    Crée et retourne une instance du LLM selon le fournisseur configuré.
+
+    Le fournisseur est choisi via LLM_PROVIDER ("groq" par défaut, ou "xai"
+    pour Grok). Voir src/llm.py.
+
     Args:
         temperature: Créativité (0.0 = déterministe, 1.0 = créatif)
-        model: Modèle Groq à utiliser
-    
+        model: Modèle à utiliser (None = modèle par défaut du fournisseur)
+
     Returns:
-        Instance ChatGroq configurée
-    
-    Raises:
-        ValueError: Si GROQ_API_KEY n'est pas configurée
+        Instance LLM LangChain configurée
     """
-    if not GROQ_API_KEY:
-        raise ValueError(
-            "GROQ_API_KEY non configurée. "
-            "Ajoute GROQ_API_KEY=ta_clé dans le fichier .env à la racine du projet."
-        )
-    return ChatGroq(
-        groq_api_key=GROQ_API_KEY,
-        model=model,
-        temperature=temperature,
-    )
+    return build_llm(temperature=temperature, model=model)
 
 
 def parse_json_response(response_content: str, fallback: dict = None) -> dict:
