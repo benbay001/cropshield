@@ -197,4 +197,4 @@ npx cap open android
 
 ## Licence
 
-À définir.
+MIT — voir [LICENSE](LICENSE).
