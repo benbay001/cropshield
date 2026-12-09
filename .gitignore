@@ -59,6 +59,10 @@ frontend/android/capacitor-cordova-android-plugins/
 serve_apk/
 entware_pkgs/
 
+# ── Agensi skill package (local artifacts) ───────────────────────────
+agensi_skill/*.zip
+agensi_skill/email_reply.txt
+
 # ── IDE / OS ─────────────────────────────────────────────────────────
 .vscode/
 .idea/
